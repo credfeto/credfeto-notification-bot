@@ -13,6 +13,7 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 ### Added
 ### Fixed
 ### Changed
+- Dependencies - Updated Credfeto.Database to 1.2.241.3019
 ### Deprecated
 ### Removed
 ### Deployment Changes
