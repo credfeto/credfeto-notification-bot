@@ -15,6 +15,7 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 ### Changed
 - Dependencies - Updated Credfeto.Database to 1.2.241.3019
 - Dependencies - Updated Credfeto.Version.Information.Generator to 1.0.151.1912
+- Dependencies - Updated Credfeto.Services.Startup to 1.1.174.2367
 ### Deprecated
 ### Removed
 ### Deployment Changes
