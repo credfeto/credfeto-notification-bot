@@ -47,7 +47,7 @@ Releases that have at least been deployed to staging, BUT NOT necessarily releas
 
 ## [0.0.266] - 2026-11-26
 ### Changed
-- Removed the hand-written cache and the ICurrentTimeSource dependency from Twitch UserInfoService (#302)
+- Removed the hand-written cache and ICurrentTimeSource dependency from Twitch UserInfoService (#302)
 - Dependencies - Updated Credfeto.Database to 1.2.239.2999
 - Dependencies - Updated Credfeto.Enumeration to 1.2.166.2629
 
@@ -113,15 +113,15 @@ Releases that have at least been deployed to staging, BUT NOT necessarily releas
 - Dependencies - Updated Credfeto.Enumeration to 1.2.161.2590
 - Dependencies - Updated Serilog.Extensions.Logging to 11.0.0
 - Dependencies - Updated Credfeto.Database to 1.2.232.2930
-- Validated options - FluentValidation validators replaced by source-generated validated options with ValidateOnStart, so invalid configuration fails at startup
-- Dependencies - Twitch channel lookup retry moved to a Polly v8 ResiliencePipeline, and Polly replaced by Polly.Core 8.9.1
-- Twitch - removed redundant ArgumentNullException constructor guards, as null checks are already enforced by nullable reference types
+- Validated options - FluentValidation replaced by source-generated options with ValidateOnStart
+- Dependencies - Twitch channel lookup retry moved to a Polly v8 ResiliencePipeline; Polly.Core 8.9.1
+- Twitch - removed redundant ArgumentNullException constructor guards covered by nullable types
 ### Removed
-- Removed HttpPolicyExtensions, which is no longer used now that resilience is provided by Polly v8 pipelines
+- Removed HttpPolicyExtensions, no longer used now that resilience comes from Polly v8 pipelines
 
 ## [0.0.254] - 2026-11-18
 ### Added
-- Server `--self-test` switch that checks the binary can start (native dependencies, configuration and service wiring) without opening ports; the Docker image build runs it so a binary that cannot start fails the build
+- Server `--self-test` switch checks the binary can start without opening ports; run in Docker build
 ### Changed
 - Dependencies - Updated Credfeto.Database to 1.2.232.2930
 ### Removed
@@ -153,7 +153,7 @@ Releases that have at least been deployed to staging, BUT NOT necessarily releas
 
 ## [0.0.249] - 2026-11-15
 ### Changed
-- Target .NET 11 with runtime-async enabled across all projects, Docker runtime base moved to 11.0-resolute, removed unneeded Microsoft.Extensions.DependencyInjection.Abstractions reference, and TwitchChatMessage.IsCommand uses the char StartsWith overload (#288)
+- Target .NET 11 with runtime-async, Docker base 11.0-resolute, removed unneeded DI reference (#288)
 - SDK - Updated DotNet SDK to 11.0.100
 - Dependencies - Updated SonarAnalyzer.CSharp to 10.36.0.15337
 - Dependencies - Updated xunit.analyzers to 2.3.0
@@ -204,8 +204,8 @@ Releases that have at least been deployed to staging, BUT NOT necessarily releas
 
 ## [0.0.243] - 2026-10-27
 ### Fixed
-- Unit tests no longer hang the test run (time-bounded TwitchStreamStatusTests concurrency test; Twitch DI test no longer opens a real Twitch connection)
-- Pre-commit and buildcheck compliance (MSBuild path separators, PackageReference IncludeAssets, configuration binding generator)
+- Unit tests no longer hang the test run (time-bounded concurrency test; no real Twitch connection)
+- Pre-commit and buildcheck compliance (path separators, IncludeAssets, config binding generator)
 ### Changed
 - Dependencies - Updated Credfeto.Random to 1.0.162.2014
 - Dependencies - Updated Credfeto.Enumeration to 1.2.154.2267
@@ -251,10 +251,10 @@ Releases that have at least been deployed to staging, BUT NOT necessarily releas
 
 ## [0.0.240] - 2026-08-19
 ### Fixed
-- UserInfoService now caches Twitch user lookups with a TTL and coalesces concurrent lookups for the same viewer, instead of caching missing users forever and issuing duplicate API calls
-- Fixed a race in TwitchStreamStatus version tracking that could leave a newly-enabled Twitch channel permanently unmonitored.
-- Jitter calculation no longer allocates and disposes a cryptographic RandomNumberGenerator per outgoing chat message
-- Fixed potential thread-safety hazard in TwitchInputMessageMatch's regex cache by switching to a concurrent dictionary
+- UserInfoService caches Twitch user lookups with a TTL and coalesces concurrent lookups per viewer
+- Fixed a race in TwitchStreamStatus that could leave a newly-enabled channel permanently unmonitored.
+- Jitter calculation no longer allocates a cryptographic RandomNumberGenerator per chat message
+- Fixed thread-safety hazard in TwitchInputMessageMatch's regex cache by using a concurrent dictionary
 ### Changed
 - SDK - Updated DotNet SDK to 10.0.400
 
@@ -267,9 +267,9 @@ Releases that have at least been deployed to staging, BUT NOT necessarily releas
 ## [0.0.238] - 2026-07-15
 ### Fixed
 - Increment version after removing unknown Twitch streamer so the next poll refreshes the channel list
-- RestoreTwitchChatConnectionWorker now logs and swallows exceptions rather than rethrowing them, preventing a transient ITwitchChat.UpdateAsync failure from crashing the host or permanently disabling chat reconnection
-- Twitch channel watching now retries transient startup lookup failures instead of permanently skipping the channel
-- Fixed pre-commit baseline failures across the repo — trailing newline/whitespace normalization for .csproj, .run configs, README.md, SQL files, and Dockerfile, plus markdownlint fixes in README.md (bare URLs, ordered list numbering, list spacing)
+- RestoreTwitchChatConnectionWorker now logs and swallows exceptions so failures can't crash the host
+- Twitch channel watching now retries transient startup lookup failures instead of skipping it
+- Fixed pre-commit baseline failures — newline/whitespace normalization and markdownlint fixes
 ### Changed
 - Dependencies - Updated FunFair.CodeAnalysis to 7.2.7.2152
 - Dependencies - Updated Meziantou.Analyzer to 3.0.122
@@ -313,7 +313,7 @@ Releases that have at least been deployed to staging, BUT NOT necessarily releas
 
 ## [0.0.232] - 2026-06-19
 ### Fixed
-- Updated namespaces for MockBase and AddMockedService following FunFair.Test.Common 6.3.1.2342 API changes
+- Updated namespaces for MockBase and AddMockedService following FunFair.Test.Common 6.3.1.2342
 ### Changed
 - Dependencies - Updated Meziantou.Analyzer to 3.0.104
 - Dependencies - Updated Credfeto.Random to 1.0.156.1797
@@ -339,7 +339,7 @@ Releases that have at least been deployed to staging, BUT NOT necessarily releas
 ### Added
 - Tests for Credfeto.Notification.Bot.Twitch.Models to achieve 100% code coverage
 - Added unit test project for Credfeto.Notification.Bot.Server achieving 100% code coverage
-- Tests for Credfeto.Notification.Bot.Twitch.DataTypes assembly - Streamer, Viewer, TwitchUser, and mapper types
+- Tests for Credfeto.Notification.Bot.Twitch.DataTypes - Streamer, Viewer, TwitchUser and mappers
 - Increased code coverage for Credfeto.Notification.Bot.Twitch to 100%
 - Tests to increase code coverage to 100% for Credfeto.Notification.Bot.Shared
 ### Fixed
@@ -354,7 +354,7 @@ Releases that have at least been deployed to staging, BUT NOT necessarily releas
 - Dependencies - Updated Meziantou.Analyzer to 3.0.100
 - Dependencies - Updated FunFair.CodeAnalysis to 7.2.1.2035
 - Dependencies - Updated TwitchLib to 4.0.1
-- Removed InternalsVisibleTo and made previously internal types public to comply with FFS0051 code analysis rule
+- Removed InternalsVisibleTo and made internal types public to comply with FFS0051
 
 ## [0.0.228] - 2026-05-28
 ### Changed
@@ -2101,7 +2101,7 @@ Releases that have at least been deployed to staging, BUT NOT necessarily releas
 ## [0.0.3] - 2022-05-30
 ### Changed
 - Dependencies - Updated Discord.Net to 3.7.1
-- Added ability to use JSON serializer with the JSON serializer decoders to read the settings from appsettings
+- Added ability to use JSON serializer decoders to read the settings from appsettings
 
 ## [0.0.2] - 2022-05-26
 ### Added
