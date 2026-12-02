@@ -13,6 +13,7 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 ### Added
 ### Fixed
 ### Changed
+- Dependencies - Updated Credfeto.Services.Startup to 1.1.176.2386
 ### Deprecated
 ### Removed
 ### Deployment Changes
