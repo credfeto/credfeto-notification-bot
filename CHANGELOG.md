@@ -13,10 +13,6 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 ### Added
 ### Fixed
 ### Changed
-- Dependencies - Updated xunit.analyzers to 2.4.0
-- Dependencies - Updated xunit.v3 to 4.0.4
-- Dependencies - Updated Credfeto.Enumeration to 1.2.171.2685
-- Dependencies - Updated Credfeto.Database to 1.2.247.3072
 ### Deprecated
 ### Removed
 ### Deployment Changes
@@ -24,6 +20,13 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 <!--
 Releases that have at least been deployed to staging, BUT NOT necessarily released to live.  Changes should be moved from [Unreleased] into here as they are merged into the appropriate release branch
 -->
+
+## [0.0.277] - 2026-12-05
+### Changed
+- Dependencies - Updated xunit.analyzers to 2.4.0
+- Dependencies - Updated xunit.v3 to 4.0.4
+- Dependencies - Updated Credfeto.Enumeration to 1.2.171.2685
+- Dependencies - Updated Credfeto.Database to 1.2.247.3072
 
 ## [0.0.276] - 2026-12-04
 ### Changed
