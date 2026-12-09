@@ -15,6 +15,7 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 ### Changed
 - Dependencies - Updated Meziantou.Analyzer to 3.0.346
 - SDK - Updated DotNet SDK to 11.0.101
+- Target linux-x64 only so restore no longer downloads other platforms' runtime packs
 ### Deprecated
 ### Removed
 ### Deployment Changes
