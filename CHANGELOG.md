@@ -19,6 +19,7 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Dependencies - Updated Credfeto.Services.Startup to 1.1.179.2460
 - Dependencies - Updated Credfeto.Version.Information.Generator to 1.0.156.2005
 - Dependencies - Updated Meziantou.Analyzer to 3.0.350
+- Target linux-x64 only so restore no longer downloads other platforms' runtime packs
 ### Deprecated
 ### Removed
 ### Deployment Changes
