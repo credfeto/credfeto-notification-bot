@@ -21,6 +21,7 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Dependencies - Updated FunFair.Test.Source.Generator to 6.4.8.3147
 - Dependencies - Updated Credfeto.Database to 1.2.250.3186
 - Dependencies - Updated Meziantou.Analyzer to 3.0.362
+- Target linux-x64 only so restore no longer downloads other platforms' runtime packs
 ### Deprecated
 ### Removed
 ### Deployment Changes
