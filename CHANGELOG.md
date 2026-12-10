@@ -13,12 +13,6 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 ### Added
 ### Fixed
 ### Changed
-- Dependencies - Updated Credfeto.Database to 1.2.249.3124
-- Dependencies - Updated Credfeto.Enumeration to 1.2.173.2738
-- Dependencies - Updated Microsoft.VisualStudio.Threading.Analyzers to 18.13.4
-- Dependencies - Updated Credfeto.Services.Startup to 1.1.179.2460
-- Dependencies - Updated Credfeto.Version.Information.Generator to 1.0.156.2005
-- Dependencies - Updated Meziantou.Analyzer to 3.0.350
 ### Deprecated
 ### Removed
 ### Deployment Changes
@@ -26,6 +20,15 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 <!--
 Releases that have at least been deployed to staging, BUT NOT necessarily released to live.  Changes should be moved from [Unreleased] into here as they are merged into the appropriate release branch
 -->
+
+## [0.0.281] - 2026-12-10
+### Changed
+- Dependencies - Updated Credfeto.Database to 1.2.249.3124
+- Dependencies - Updated Credfeto.Enumeration to 1.2.173.2738
+- Dependencies - Updated Microsoft.VisualStudio.Threading.Analyzers to 18.13.4
+- Dependencies - Updated Credfeto.Services.Startup to 1.1.179.2460
+- Dependencies - Updated Credfeto.Version.Information.Generator to 1.0.156.2005
+- Dependencies - Updated Meziantou.Analyzer to 3.0.350
 
 ## [0.0.280] - 2026-12-09
 ### Changed
