@@ -16,6 +16,7 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Dependencies - Updated Credfeto.Database to 1.2.249.3124
 - Dependencies - Updated Credfeto.Enumeration to 1.2.173.2738
 - Dependencies - Updated Microsoft.VisualStudio.Threading.Analyzers to 18.13.4
+- Dependencies - Updated Credfeto.Services.Startup to 1.1.179.2460
 ### Deprecated
 ### Removed
 ### Deployment Changes
