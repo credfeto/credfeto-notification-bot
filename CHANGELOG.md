@@ -14,6 +14,7 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 ### Fixed
 ### Changed
 - Dependencies - Updated Credfeto.Database to 1.2.249.3124
+- Dependencies - Updated Credfeto.Enumeration to 1.2.173.2738
 ### Deprecated
 ### Removed
 ### Deployment Changes
