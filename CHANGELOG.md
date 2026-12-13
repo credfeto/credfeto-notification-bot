@@ -13,8 +13,8 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 ### Added
 ### Fixed
 ### Changed
-- Dependencies - Updated Credfeto.Version.Information.Generator to 1.0.157.2035
 - Dependencies - Updated Credfeto.Enumeration to 1.2.175.2775
+- Dependencies - Updated Credfeto.Version.Information.Generator to 1.0.158.2043
 ### Deprecated
 ### Removed
 ### Deployment Changes
