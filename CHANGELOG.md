@@ -18,6 +18,7 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Dependencies - Updated Meziantou.Analyzer to 3.0.357
 - Dependencies - Updated Roslynator.Analyzers to 5.1.0
 - Dependencies - Updated Credfeto.Services.Startup to 1.1.182.2496
+- Dependencies - Updated FunFair.Test to 6.4.8.3147
 ### Deprecated
 ### Removed
 ### Deployment Changes
