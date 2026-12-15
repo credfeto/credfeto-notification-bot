@@ -17,6 +17,7 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Dependencies - Updated Credfeto.Version.Information.Generator to 1.0.159.2045
 - Dependencies - Updated Meziantou.Analyzer to 3.0.357
 - Dependencies - Updated Roslynator.Analyzers to 5.1.0
+- Dependencies - Updated Credfeto.Services.Startup to 1.1.182.2496
 ### Deprecated
 ### Removed
 ### Deployment Changes
