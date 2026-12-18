@@ -340,7 +340,7 @@ Releases that have at least been deployed to staging, BUT NOT necessarily releas
 - Increment version after removing unknown Twitch streamer so the next poll refreshes the channel list
 - RestoreTwitchChatConnectionWorker now logs and swallows exceptions so failures can't crash the host
 - Twitch channel watching now retries transient startup lookup failures instead of skipping it
-- Fixed pre-commit baseline failures — newline/whitespace normalization and markdownlint fixes
+- Fixed pre-commit baseline failures - newline/whitespace normalization and markdownlint fixes
 ### Changed
 - Dependencies - Updated FunFair.CodeAnalysis to 7.2.7.2152
 - Dependencies - Updated Meziantou.Analyzer to 3.0.122
