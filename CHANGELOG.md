@@ -12,6 +12,7 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 ### Security
 ### Added
 ### Fixed
+- Dockerfile pins curl and removes apt lists to satisfy hadolint DL3008 and DL3009
 ### Changed
 - Dependencies - Updated Credfeto.Enumeration to 1.2.175.2775
 - Dependencies - Updated Credfeto.Version.Information.Generator to 1.0.159.2045
@@ -21,8 +22,10 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Dependencies - Updated Credfeto.Database to 1.2.250.3186
 - Dependencies - Updated Meziantou.Analyzer to 3.0.359
 - Target linux-x64 only so restore no longer downloads other platforms' runtime packs
+- Replaced StronglyTypedId generated Streamer and Viewer types with hand-written record structs
 ### Deprecated
 ### Removed
+- Unused TwitchLib.PubSub registration and System.Interactive.Async dependency
 ### Deployment Changes
 
 <!--
@@ -341,7 +344,7 @@ Releases that have at least been deployed to staging, BUT NOT necessarily releas
 - Increment version after removing unknown Twitch streamer so the next poll refreshes the channel list
 - RestoreTwitchChatConnectionWorker now logs and swallows exceptions so failures can't crash the host
 - Twitch channel watching now retries transient startup lookup failures instead of skipping it
-- Fixed pre-commit baseline failures — newline/whitespace normalization and markdownlint fixes
+- Fixed pre-commit baseline failures - newline/whitespace normalization and markdownlint fixes
 ### Changed
 - Dependencies - Updated FunFair.CodeAnalysis to 7.2.7.2152
 - Dependencies - Updated Meziantou.Analyzer to 3.0.122
