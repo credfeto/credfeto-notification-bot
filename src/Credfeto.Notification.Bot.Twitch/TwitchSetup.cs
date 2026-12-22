@@ -16,8 +16,6 @@ using TwitchLib.Client.Interfaces;
 using TwitchLib.Communication.Clients;
 using TwitchLib.Communication.Interfaces;
 using TwitchLib.Communication.Models;
-using TwitchLib.PubSub;
-using TwitchLib.PubSub.Interfaces;
 
 namespace Credfeto.Notification.Bot.Twitch;
 
@@ -34,7 +32,6 @@ public static class TwitchSetup
 
         return services
             .AddSingleton<ITwitchHelixClient, TwitchHelixClient>()
-            .AddSingleton<ITwitchPubSub, TwitchPubSub>()
             .AddSingleton<ITwitchClient, TwitchClient>()
             .AddSingleton(_ => CreateWebSocketClient());
     }
