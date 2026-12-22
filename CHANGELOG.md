@@ -12,6 +12,7 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 ### Security
 ### Added
 ### Fixed
+- Dockerfile pins curl and removes apt lists to satisfy hadolint DL3008 and DL3009
 ### Changed
 - Publish the server as Native AOT on distroless Debian as uid 1654, with a --health-check mode
 - Dependencies - Updated Credfeto.Enumeration to 1.2.175.2775
@@ -22,8 +23,10 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Dependencies - Updated Credfeto.Database to 1.2.250.3186
 - Dependencies - Updated Meziantou.Analyzer to 3.0.362
 - Target linux-x64 only so restore no longer downloads other platforms' runtime packs
+- Replaced StronglyTypedId generated Streamer and Viewer types with hand-written record structs
 ### Deprecated
 ### Removed
+- Unused TwitchLib.PubSub registration and System.Interactive.Async dependency
 ### Deployment Changes
 
 <!--
