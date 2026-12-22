@@ -31,4 +31,20 @@ public sealed class ViewerTests : TestBase
 
         Assert.Equal(expected: viewer.Value, actual: streamer.Value);
     }
+
+    [Fact]
+    public void ToString_ReturnsValue()
+    {
+        Viewer viewer = Viewer.FromString("TestViewer");
+
+        Assert.Equal(expected: "testviewer", actual: viewer.ToString());
+    }
+
+    [Fact]
+    public void ToString_Boxed_ReturnsValue()
+    {
+        object viewer = Viewer.FromString("TestViewer");
+
+        Assert.Equal(expected: "testviewer", actual: viewer.ToString());
+    }
 }
