@@ -7,7 +7,7 @@ COPY Credfeto.Notification.Bot.Server .
 COPY appsettings.json .
 COPY healthcheck .
 
-RUN apt-get update && apt-get upgrade -y && apt-get install curl -y --no-install-recommends && apt-get autoremove -y && apt-get clean
+RUN apt-get update && apt-get upgrade -y && apt-get install curl=8.18.0-1ubuntu2.8 -y --no-install-recommends && apt-get autoremove -y && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 RUN ["/usr/src/app/Credfeto.Notification.Bot.Server", "--self-test"]
 
