@@ -1,10 +1,9 @@
-using System.Diagnostics.CodeAnalysis;
-using StronglyTypedIds;
+using System.Diagnostics;
 
 namespace Credfeto.Notification.Bot.Twitch.DataTypes;
 
-[StronglyTypedId(Template.String)]
-public readonly partial struct Streamer
+[DebuggerDisplay("{Value}")]
+public readonly record struct Streamer(string Value)
 {
     public static Streamer FromString(string username)
     {
@@ -14,5 +13,10 @@ public readonly partial struct Streamer
     public Viewer ToViewer()
     {
         return new(this.Value);
+    }
+
+    public override string ToString()
+    {
+        return this.Value;
     }
 }

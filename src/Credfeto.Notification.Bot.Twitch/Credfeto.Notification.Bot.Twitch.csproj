@@ -50,11 +50,9 @@
     <PackageReference Include="Credfeto.Date.Interfaces" Version="1.1.151.1695" IncludeAssets="compile;runtime" />
     <PackageReference Include="Credfeto.Services.Startup.Interfaces" Version="1.1.182.2496" IncludeAssets="compile;runtime" />
     <PackageReference Include="Polly.Core" Version="8.9.1" IncludeAssets="compile;runtime" />
-    <PackageReference Include="System.Interactive.Async" Version="7.0.1" IncludeAssets="compile;runtime" />
     <PackageReference Include="System.Reactive" Version="7.0.0" IncludeAssets="compile;runtime;analyzers" />
     <PackageReference Include="TwitchLib.Api" Version="3.11.0" IncludeAssets="compile;runtime" />
     <PackageReference Include="TwitchLib.Client" Version="4.0.2" IncludeAssets="compile;runtime" />
-    <PackageReference Include="TwitchLib.PubSub" Version="3.2.6" IncludeAssets="compile;runtime" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="AsyncFixer" Version="2.1.0" PrivateAssets="All" ExcludeAssets="runtime" />

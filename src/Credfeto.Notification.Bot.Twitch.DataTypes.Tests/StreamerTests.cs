@@ -31,4 +31,20 @@ public sealed class StreamerTests : TestBase
 
         Assert.Equal(expected: streamer.Value, actual: viewer.Value);
     }
+
+    [Fact]
+    public void ToString_ReturnsValue()
+    {
+        Streamer streamer = Streamer.FromString("TestStreamer");
+
+        Assert.Equal(expected: "teststreamer", actual: streamer.ToString());
+    }
+
+    [Fact]
+    public void ToString_Boxed_ReturnsValue()
+    {
+        object streamer = Streamer.FromString("TestStreamer");
+
+        Assert.Equal(expected: "teststreamer", actual: streamer.ToString());
+    }
 }
