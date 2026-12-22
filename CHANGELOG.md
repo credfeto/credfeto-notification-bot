@@ -12,7 +12,7 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 ### Security
 ### Added
 ### Fixed
-- Dockerfile pins curl and removes apt lists to satisfy hadolint DL3008 and DL3009
+- Dockerfile removes apt lists after install and suppresses hadolint DL3008 for curl
 ### Changed
 - Dependencies - Updated Credfeto.Enumeration to 1.2.175.2775
 - Dependencies - Updated Credfeto.Version.Information.Generator to 1.0.159.2045
