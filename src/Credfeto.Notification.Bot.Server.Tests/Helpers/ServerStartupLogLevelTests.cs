@@ -13,7 +13,7 @@ using Xunit;
 
 namespace Credfeto.Notification.Bot.Server.Tests.Helpers;
 
-public sealed class LogLevelConfigurationTests : TestBase
+public sealed class ServerStartupLogLevelTests : TestBase
 {
     private const string ASP_NET_CORE_CATEGORY = "Microsoft.AspNetCore.Routing.EndpointMiddleware";
     private const string APP_CATEGORY = "Credfeto.Notification.Bot.Server.Helpers.ServerStartup";
@@ -79,7 +79,7 @@ public sealed class LogLevelConfigurationTests : TestBase
     public static void KnownLevelsConvert(string value, LogEventLevel expected)
     {
         Assert.True(
-            LogLevelConfiguration.TryConvert(value: value, out LogEventLevel actual),
+            ServerStartup.TryConvertLogLevel(value: value, out LogEventLevel actual),
             userMessage: "Should convert"
         );
         Assert.Equal(expected: expected, actual: actual);
@@ -92,7 +92,7 @@ public sealed class LogLevelConfigurationTests : TestBase
     public static void UnknownLevelsDoNotConvert(string? value)
     {
         Assert.False(
-            LogLevelConfiguration.TryConvert(value: value, out LogEventLevel _),
+            ServerStartup.TryConvertLogLevel(value: value, out LogEventLevel _),
             userMessage: "Should not convert"
         );
     }
@@ -114,7 +114,10 @@ public sealed class LogLevelConfigurationTests : TestBase
         CollectingSink sink = new();
 
         await using (
-            Logger logger = new LoggerConfiguration().ApplyLogLevels(configuration).WriteTo.Sink(sink).CreateLogger()
+            Logger logger = ServerStartup
+                .ApplyConfiguredLogLevels(new(), configuration)
+                .WriteTo.Sink(sink)
+                .CreateLogger()
         )
         {
             logger

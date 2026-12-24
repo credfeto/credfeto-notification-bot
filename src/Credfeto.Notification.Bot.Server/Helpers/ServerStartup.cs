@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Diagnostics.CodeAnalysis;
 using System.Net;
 using System.Threading;
 using Credfeto.Date;
@@ -21,6 +20,8 @@ using Microsoft.Extensions.Options;
 using Serilog;
 using Serilog.Configuration;
 using Serilog.Core;
+using Serilog.Events;
+using Serilog.Extensions.Logging;
 
 namespace Credfeto.Notification.Bot.Server.Helpers;
 
@@ -62,7 +63,7 @@ public static class ServerStartup
     public static IHost CreateSelfTestApp(IReadOnlyList<string> args)
     {
         WebApplicationBuilder builder = CreateBuilder([.. args]);
-        builder.Host.UseDefaultServiceProvider(static options =>
+        _ = builder.Host.UseDefaultServiceProvider(static options =>
         {
             options.ValidateOnBuild = true;
             options.ValidateScopes = true;
@@ -75,7 +76,7 @@ public static class ServerStartup
     {
         WebApplication app = builder.Build();
 
-        app.MapPingEndpoints();
+        _ = app.MapPingEndpoints();
 
         return app;
     }
@@ -102,23 +103,32 @@ public static class ServerStartup
             .ConfigureLogging();
     }
 
-    [SuppressMessage(
-        category: "Microsoft.Reliability",
-        checkId: "CA2000:DisposeObjectsBeforeLosingScope",
-        Justification = "Lives for program lifetime"
-    )]
-    [SuppressMessage(
-        category: "SmartAnalyzers.CSharpExtensions.Annotations",
-        checkId: "CSE007:DisposeObjectsBeforeLosingScope",
-        Justification = "Lives for program lifetime"
-    )]
+    public static LoggerConfiguration ApplyConfiguredLogLevels(
+        LoggerConfiguration loggerConfiguration,
+        IConfiguration configuration
+    )
+    {
+        return loggerConfiguration.ApplyLogLevels(configuration);
+    }
+
+    public static bool TryConvertLogLevel(string? value, out LogEventLevel level)
+    {
+        return LogLevelConfiguration.TryConvert(value: value, level: out level);
+    }
+
     private static WebApplicationBuilder ConfigureLogging(this WebApplicationBuilder builder)
     {
+        IConfiguration configuration = builder.Configuration;
+
         // Serilog applies the Logging:LogLevel levels (LogLevelConfiguration), so let every level through to it.
-        builder
+        // The container owns the provider, and disposing the provider disposes the logger.
+        _ = builder
             .Logging.ClearProviders()
             .SetMinimumLevel(LogLevel.Trace)
-            .AddSerilog(CreateLogger(builder.Configuration), dispose: true);
+            .Services.AddSingleton<ILoggerProvider>(_ => new SerilogLoggerProvider(
+                logger: CreateLogger(configuration),
+                dispose: true
+            ));
 
         return builder;
     }
@@ -145,17 +155,14 @@ public static class ServerStartup
             .AddDate()
             .AddResources()
             .AddRunOnStartupServices()
-            .AddTwitch()
-            .ConfigureHttpJsonOptions(static options =>
-                options.SerializerOptions.TypeInfoResolverChain.Insert(index: 0, item: AppJsonContexts.Default)
-            );
+            .AddTwitch();
 
         return builder;
     }
 
     private static WebApplicationBuilder ConfigureWebHost(this WebApplicationBuilder builder)
     {
-        builder
+        _ = builder
             .WebHost.UseKestrel(options: SetKestrelOptions)
             .UseSetting(key: WebHostDefaults.SuppressStatusMessagesKey, value: "True");
 

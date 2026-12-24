@@ -30,7 +30,7 @@ public static class TwitchSetup
 
     private static IServiceCollection AddTwitchLib(this IServiceCollection services)
     {
-        services.AddHttpClient(TwitchHelixClient.HTTP_CLIENT_NAME);
+        _ = services.AddHttpClient(TwitchHelixClient.HTTP_CLIENT_NAME);
 
         return services
             .AddSingleton<ITwitchHelixClient, TwitchHelixClient>()

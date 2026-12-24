@@ -65,8 +65,9 @@ public sealed class TwitchHelixClient : ITwitchHelixClient, IDisposable
 
         foreach (string[] chunk in logins.Chunk(MAX_ITEMS_PER_REQUEST))
         {
+            string query = BuildQuery(name: "login", values: chunk);
             HelixUsersResponse response = await this.GetAsync(
-                relativeUri: "users?" + BuildQuery(name: "login", values: chunk),
+                relativeUri: "users?" + query,
                 typeInfo: HelixJsonContext.Default.HelixUsersResponse,
                 cancellationToken: cancellationToken
             );
@@ -195,7 +196,7 @@ public sealed class TwitchHelixClient : ITwitchHelixClient, IDisposable
         }
         finally
         {
-            this._tokenLock.Release();
+            _ = this._tokenLock.Release();
         }
     }
 

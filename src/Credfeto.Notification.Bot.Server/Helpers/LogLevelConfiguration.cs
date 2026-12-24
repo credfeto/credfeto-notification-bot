@@ -11,7 +11,7 @@ namespace Credfeto.Notification.Bot.Server.Helpers;
 // level and every other key a source-context override, which Serilog matches by prefix (so
 // "Microsoft" covers "Microsoft.AspNetCore.Routing"). The section is read by hand rather than
 // with Serilog.Settings.Configuration so this stays Native AOT and trimming safe.
-public static class LogLevelConfiguration
+internal static class LogLevelConfiguration
 {
     private const string LOG_LEVEL_SECTION = "Logging:LogLevel";
     private const string DEFAULT_CATEGORY = "Default";
@@ -37,7 +37,7 @@ public static class LogLevelConfiguration
                 continue;
             }
 
-            loggerConfiguration.MinimumLevel.Override(source: category.Key, minimumLevel: level);
+            _ = loggerConfiguration.MinimumLevel.Override(source: category.Key, minimumLevel: level);
         }
 
         return loggerConfiguration.MinimumLevel.Is(defaultLevel);

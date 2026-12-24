@@ -4,7 +4,7 @@ using System.Text.Json.Serialization;
 namespace Credfeto.Notification.Bot.Server.Endpoints;
 
 [DebuggerDisplay(value: "{Value}")]
-public readonly record struct PongDto
+internal readonly record struct PongDto
 {
     [JsonConstructor]
     public PongDto(string value)
