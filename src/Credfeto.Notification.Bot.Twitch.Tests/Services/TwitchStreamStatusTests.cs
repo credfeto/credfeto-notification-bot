@@ -3,15 +3,14 @@ using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using Credfeto.Notification.Bot.Twitch.DataTypes;
+using Credfeto.Notification.Bot.Twitch.Helix;
 using Credfeto.Notification.Bot.Twitch.Models;
 using Credfeto.Notification.Bot.Twitch.Services;
 using FunFair.Test.Common;
 using Mediator;
 using NSubstitute;
 using NSubstitute.Extensions;
-using TwitchLib.Api.Services.Events.LiveStreamMonitor;
 using Xunit;
-using HelixStream = TwitchLib.Api.Helix.Models.Streams.GetStreams.Stream;
 
 namespace Credfeto.Notification.Bot.Twitch.Tests.Services;
 
@@ -127,7 +126,7 @@ public sealed class TwitchStreamStatusTests : LoggingTestBase
     public async Task StreamOnlineEventShouldPublishTwitchStreamOnline()
     {
         this._liveStreamMonitor.OnStreamOnline += Raise.EventWith(
-            new OnStreamOnlineArgs { Channel = "teststreamer1", Stream = CreateStream() }
+            new LiveStreamEventArgs(channel: "teststreamer1", stream: CreateStream())
         );
 
         await this
@@ -151,7 +150,7 @@ public sealed class TwitchStreamStatusTests : LoggingTestBase
         );
 
         this._liveStreamMonitor.OnStreamOnline += Raise.EventWith(
-            new OnStreamOnlineArgs { Channel = "teststreamer1", Stream = CreateStream() }
+            new LiveStreamEventArgs(channel: "teststreamer1", stream: CreateStream())
         );
 
         await this._mediator.Received(1).Publish(Arg.Any<TwitchStreamOnline>(), Arg.Any<CancellationToken>());
@@ -161,7 +160,7 @@ public sealed class TwitchStreamStatusTests : LoggingTestBase
     public async Task StreamOfflineEventShouldPublishTwitchStreamOffline()
     {
         this._liveStreamMonitor.OnStreamOffline += Raise.EventWith(
-            new OnStreamOfflineArgs { Channel = "teststreamer1", Stream = CreateStream() }
+            new LiveStreamEventArgs(channel: "teststreamer1", stream: CreateStream())
         );
 
         await this
@@ -185,29 +184,21 @@ public sealed class TwitchStreamStatusTests : LoggingTestBase
         );
 
         this._liveStreamMonitor.OnStreamOffline += Raise.EventWith(
-            new OnStreamOfflineArgs { Channel = "teststreamer1", Stream = CreateStream() }
+            new LiveStreamEventArgs(channel: "teststreamer1", stream: CreateStream())
         );
 
         await this._mediator.Received(1).Publish(Arg.Any<TwitchStreamOffline>(), Arg.Any<CancellationToken>());
     }
 
-    private static HelixStream CreateStream()
+    private static HelixStreamInfo CreateStream()
     {
-        return new TestStream(
-            title: "Test Title",
-            gameName: "Test Game",
-            startedAt: new(year: 2020, month: 1, day: 1, hour: 0, minute: 0, second: 0, kind: DateTimeKind.Utc)
-        );
-    }
-
-    // TwitchLib only exposes protected setters on the Helix stream model, so a subclass is needed to populate it.
-    private sealed class TestStream : HelixStream
-    {
-        public TestStream(string title, string gameName, in DateTime startedAt)
+        return new()
         {
-            this.Title = title;
-            this.GameName = gameName;
-            this.StartedAt = startedAt;
-        }
+            UserId = "1",
+            UserLogin = "teststreamer1",
+            Title = "Test Title",
+            GameName = "Test Game",
+            StartedAt = new(year: 2020, month: 1, day: 1, hour: 0, minute: 0, second: 0, kind: DateTimeKind.Utc),
+        };
     }
 }

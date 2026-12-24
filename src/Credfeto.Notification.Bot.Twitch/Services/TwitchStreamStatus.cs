@@ -12,7 +12,6 @@ using Credfeto.Notification.Bot.Twitch.Services.LoggingExtensions;
 using Mediator;
 using Microsoft.Extensions.Logging;
 using NonBlocking;
-using TwitchLib.Api.Services.Events.LiveStreamMonitor;
 
 namespace Credfeto.Notification.Bot.Twitch.Services;
 
@@ -119,7 +118,7 @@ public sealed class TwitchStreamStatus : ITwitchStreamStatus, IDisposable
     private IDisposable SubscribeToStreamOfflineNotifications()
     {
         return Observable
-            .FromEventPattern<OnStreamOfflineArgs>(
+            .FromEventPattern<LiveStreamEventArgs>(
                 addHandler: h => this._lsm.OnStreamOffline += h,
                 removeHandler: h => this._lsm.OnStreamOffline -= h
             )
@@ -141,7 +140,7 @@ public sealed class TwitchStreamStatus : ITwitchStreamStatus, IDisposable
     private IDisposable SubscribeToStreamOnlineNotifications()
     {
         return Observable
-            .FromEventPattern<OnStreamOnlineArgs>(
+            .FromEventPattern<LiveStreamEventArgs>(
                 addHandler: h => this._lsm.OnStreamOnline += h,
                 removeHandler: h => this._lsm.OnStreamOnline -= h
             )
@@ -155,7 +154,7 @@ public sealed class TwitchStreamStatus : ITwitchStreamStatus, IDisposable
             .Subscribe();
     }
 
-    private async Task OnStreamOnlineAsync(OnStreamOnlineArgs e, CancellationToken cancellationToken)
+    private async Task OnStreamOnlineAsync(LiveStreamEventArgs e, CancellationToken cancellationToken)
     {
         Streamer streamer = Streamer.FromString(e.Channel);
         this._logger.StreamStarted(
@@ -187,7 +186,7 @@ public sealed class TwitchStreamStatus : ITwitchStreamStatus, IDisposable
         }
     }
 
-    private async Task OnStreamOfflineAsync(OnStreamOfflineArgs e, CancellationToken cancellationToken)
+    private async Task OnStreamOfflineAsync(LiveStreamEventArgs e, CancellationToken cancellationToken)
     {
         Streamer streamer = Streamer.FromString(e.Channel);
 

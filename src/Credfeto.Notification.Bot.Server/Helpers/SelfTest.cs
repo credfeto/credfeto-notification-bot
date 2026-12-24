@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
@@ -55,10 +54,8 @@ public static class SelfTest
 
     private static void LoadNativeDependencies()
     {
-        // Culture-aware comparison forces ICU to load and hashing forces OpenSSL to load, so a runtime image
-        // missing either fails here rather than on first use in production.
-        CompareInfo compareInfo = CultureInfo.GetCultureInfo("en-GB").CompareInfo;
-        _ = compareInfo.Compare(string1: "self-test", string2: "SELF-TEST", options: CompareOptions.IgnoreCase);
+        // Hashing forces OpenSSL to load, so a runtime image missing it fails here rather than on first use in
+        // production. The binary uses invariant globalization, so there is no ICU to check.
         _ = SHA256.HashData("self-test"u8);
     }
 

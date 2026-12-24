@@ -2,6 +2,7 @@ using Credfeto.Notification.Bot.Twitch.Actions;
 using Credfeto.Notification.Bot.Twitch.Actions.Services;
 using Credfeto.Notification.Bot.Twitch.BackgroundServices;
 using Credfeto.Notification.Bot.Twitch.Configuration;
+using Credfeto.Notification.Bot.Twitch.Helix;
 using Credfeto.Notification.Bot.Twitch.Interfaces;
 using Credfeto.Notification.Bot.Twitch.Services;
 using Credfeto.Notification.Bot.Twitch.Startup;
@@ -29,7 +30,10 @@ public static class TwitchSetup
 
     private static IServiceCollection AddTwitchLib(this IServiceCollection services)
     {
+        services.AddHttpClient(TwitchHelixClient.HTTP_CLIENT_NAME);
+
         return services
+            .AddSingleton<ITwitchHelixClient, TwitchHelixClient>()
             .AddSingleton<ITwitchPubSub, TwitchPubSub>()
             .AddSingleton<ITwitchClient, TwitchClient>()
             .AddSingleton(_ => CreateWebSocketClient());
@@ -53,7 +57,7 @@ public static class TwitchSetup
             .AddSingleton<ITwitchChat, TwitchChat>()
             .AddSingleton<ITwitchCustomMessageHandler, TwitchCustomMessageHandler>()
             .AddSingleton<ITwitchMessageTriggerDebounceFilter, TwitchMessageTriggerDebounceFilter>()
-            .AddSingleton<ILiveStreamMonitor, LiveStreamMonitorAdapter>()
+            .AddSingleton<ILiveStreamMonitor, LiveStreamMonitor>()
             .AddSingleton<ITwitchStreamStatus, TwitchStreamStatus>()
             .AddSingleton<ITwitchStreamStateManager, TwitchStreamStateManager>()
             .AddSingleton<IUserInfoService, UserInfoService>();
