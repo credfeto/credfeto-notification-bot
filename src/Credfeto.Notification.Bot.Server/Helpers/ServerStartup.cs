@@ -1,13 +1,17 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Diagnostics.CodeAnalysis;
+using System.Net;
 using System.Threading;
 using Credfeto.Date;
+using Credfeto.Notification.Bot.Server.Endpoints;
 using Credfeto.Notification.Bot.Shared;
 using Credfeto.Notification.Bot.Twitch;
 using Credfeto.Notification.Bot.Twitch.Configuration;
 using Credfeto.Services.Startup;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Server.Kestrel.Core;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -16,11 +20,16 @@ using Microsoft.Extensions.Options;
 using Serilog;
 using Serilog.Configuration;
 using Serilog.Core;
+using Serilog.Events;
+using Serilog.Extensions.Logging;
 
 namespace Credfeto.Notification.Bot.Server.Helpers;
 
 public static class ServerStartup
 {
+    // Plain HTTP on loopback only: nothing outside the container needs it, only the --health-check probe
+    private const int HTTP_PORT = 8080;
+
     public static void SetThreads(int minThreads)
     {
         ThreadPool.GetMinThreads(out int minWorker, out int minIoc);
@@ -46,21 +55,30 @@ public static class ServerStartup
         Console.WriteLine($"Max worker threads {maxWorker}, Max IOC threads {maxIoc}");
     }
 
-    internal static IHost CreateApp(string[] args)
+    internal static WebApplication CreateApp(string[] args)
     {
-        return CreateBuilder(args).Build();
+        return BuildApp(CreateBuilder(args));
     }
 
     public static IHost CreateSelfTestApp(IReadOnlyList<string> args)
     {
-        HostApplicationBuilder builder = CreateBuilder([.. args]);
-        builder.ConfigureContainer(
-            new DefaultServiceProviderFactory(
-                new ServiceProviderOptions { ValidateOnBuild = true, ValidateScopes = true }
-            )
-        );
+        WebApplicationBuilder builder = CreateBuilder([.. args]);
+        _ = builder.Host.UseDefaultServiceProvider(static options =>
+        {
+            options.ValidateOnBuild = true;
+            options.ValidateScopes = true;
+        });
 
-        return builder.Build();
+        return BuildApp(builder);
+    }
+
+    private static WebApplication BuildApp(WebApplicationBuilder builder)
+    {
+        WebApplication app = builder.Build();
+
+        _ = app.MapPingEndpoints();
+
+        return app;
     }
 
     public static IServiceCollection AddValidatedTwitchOptions(
@@ -73,35 +91,49 @@ public static class ServerStartup
         return services.AddSingleton<IValidateOptions<TwitchBotOptions>, TwitchBotOptionsValidator>();
     }
 
-    private static HostApplicationBuilder CreateBuilder(string[] args)
+    private static WebApplicationBuilder CreateBuilder(string[] args)
     {
         string configPath = ApplicationConfigLocator.ConfigurationFilesPath;
 
-        return Host.CreateApplicationBuilder(args)
+        return WebApplication
+            .CreateSlimBuilder(args)
             .ConfigureSettings(configPath)
             .ConfigureServices()
-            .ConfigureAppHost()
+            .ConfigureWebHost()
             .ConfigureLogging();
     }
 
-    [SuppressMessage(
-        category: "Microsoft.Reliability",
-        checkId: "CA2000:DisposeObjectsBeforeLosingScope",
-        Justification = "Lives for program lifetime"
-    )]
-    [SuppressMessage(
-        category: "SmartAnalyzers.CSharpExtensions.Annotations",
-        checkId: "CSE007:DisposeObjectsBeforeLosingScope",
-        Justification = "Lives for program lifetime"
-    )]
-    private static HostApplicationBuilder ConfigureLogging(this HostApplicationBuilder builder)
+    public static LoggerConfiguration ApplyConfiguredLogLevels(
+        LoggerConfiguration loggerConfiguration,
+        IConfiguration configuration
+    )
     {
-        builder.Logging.ClearProviders().AddSerilog(CreateLogger(), dispose: true);
+        return loggerConfiguration.ApplyLogLevels(configuration);
+    }
+
+    public static bool TryConvertLogLevel(string? value, out LogEventLevel level)
+    {
+        return LogLevelConfiguration.TryConvert(value: value, level: out level);
+    }
+
+    private static WebApplicationBuilder ConfigureLogging(this WebApplicationBuilder builder)
+    {
+        IConfiguration configuration = builder.Configuration;
+
+        // Serilog applies the Logging:LogLevel levels (LogLevelConfiguration), so let every level through to it.
+        // The container owns the provider, and disposing the provider disposes the logger.
+        _ = builder
+            .Logging.ClearProviders()
+            .SetMinimumLevel(LogLevel.Trace)
+            .Services.AddSingleton<ILoggerProvider>(_ => new SerilogLoggerProvider(
+                logger: CreateLogger(configuration),
+                dispose: true
+            ));
 
         return builder;
     }
 
-    private static HostApplicationBuilder ConfigureSettings(this HostApplicationBuilder builder, string configPath)
+    private static WebApplicationBuilder ConfigureSettings(this WebApplicationBuilder builder, string configPath)
     {
         builder.Configuration.Sources.Clear();
         builder
@@ -113,7 +145,7 @@ public static class ServerStartup
         return builder;
     }
 
-    private static HostApplicationBuilder ConfigureServices(this HostApplicationBuilder builder)
+    private static WebApplicationBuilder ConfigureServices(this WebApplicationBuilder builder)
     {
         IConfigurationSection twitchSection = builder.Configuration.GetSection("Twitch");
 
@@ -128,15 +160,30 @@ public static class ServerStartup
         return builder;
     }
 
-    private static HostApplicationBuilder ConfigureAppHost(this HostApplicationBuilder builder)
+    private static WebApplicationBuilder ConfigureWebHost(this WebApplicationBuilder builder)
     {
+        _ = builder
+            .WebHost.UseKestrel(options: SetKestrelOptions)
+            .UseSetting(key: WebHostDefaults.SuppressStatusMessagesKey, value: "True");
+
         return builder;
     }
 
-    private static Logger CreateLogger()
+    private static void SetKestrelOptions(KestrelServerOptions options)
+    {
+        options.AddServerHeader = false;
+        options.Listen(address: IPAddress.Loopback, port: HTTP_PORT, configure: SetH1ListenOptions);
+    }
+
+    private static void SetH1ListenOptions(ListenOptions listenOptions)
+    {
+        listenOptions.Protocols = HttpProtocols.Http1;
+    }
+
+    private static Logger CreateLogger(IConfiguration configuration)
     {
         return new LoggerConfiguration()
-            .Enrich.WithDemystifiedStackTraces()
+            .ApplyLogLevels(configuration)
             .Enrich.FromLogContext()
             .Enrich.WithMachineName()
             .Enrich.WithProcessId()

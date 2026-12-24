@@ -13,6 +13,7 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 ### Added
 ### Fixed
 ### Changed
+- Publish the server as Native AOT on distroless Debian as uid 1654, with a --health-check mode
 - Dependencies - Updated Credfeto.Enumeration to 1.2.175.2775
 - Dependencies - Updated Credfeto.Version.Information.Generator to 1.0.159.2045
 - Dependencies - Updated Roslynator.Analyzers to 5.1.0
@@ -340,7 +341,7 @@ Releases that have at least been deployed to staging, BUT NOT necessarily releas
 - Increment version after removing unknown Twitch streamer so the next poll refreshes the channel list
 - RestoreTwitchChatConnectionWorker now logs and swallows exceptions so failures can't crash the host
 - Twitch channel watching now retries transient startup lookup failures instead of skipping it
-- Fixed pre-commit baseline failures — newline/whitespace normalization and markdownlint fixes
+- Fixed pre-commit baseline failures - newline/whitespace normalization and markdownlint fixes
 ### Changed
 - Dependencies - Updated FunFair.CodeAnalysis to 7.2.7.2152
 - Dependencies - Updated Meziantou.Analyzer to 3.0.122

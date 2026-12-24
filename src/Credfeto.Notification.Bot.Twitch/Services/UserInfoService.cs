@@ -1,31 +1,25 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.Threading;
 using System.Threading.Tasks;
-using Credfeto.Date.Interfaces;
-using Credfeto.Notification.Bot.Twitch.Configuration;
 using Credfeto.Notification.Bot.Twitch.DataTypes;
-using Credfeto.Notification.Bot.Twitch.Extensions;
+using Credfeto.Notification.Bot.Twitch.Helix;
 using Credfeto.Notification.Bot.Twitch.Interfaces;
 using Credfeto.Notification.Bot.Twitch.Services.LoggingExtensions;
 using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Options;
-using TwitchLib.Api;
-using TwitchLib.Api.Helix.Models.Users.GetUsers;
 
 namespace Credfeto.Notification.Bot.Twitch.Services;
 
 public sealed class UserInfoService : IUserInfoService
 {
-    private readonly TwitchAPI _api;
+    private readonly ITwitchHelixClient _helixClient;
     private readonly ILogger<UserInfoService> _logger;
 
-    public UserInfoService(IOptions<TwitchBotOptions> options, ILogger<UserInfoService> logger)
+    public UserInfoService(ITwitchHelixClient helixClient, ILogger<UserInfoService> logger)
     {
+        this._helixClient = helixClient;
         this._logger = logger;
-        TwitchBotOptions apiOptions = options.Value;
-
-        this._api = apiOptions.ConfigureTwitchApi();
     }
 
     public Task<TwitchUser?> GetUserAsync(in Streamer userName, in CancellationToken cancellationToken)
@@ -38,9 +32,12 @@ public sealed class UserInfoService : IUserInfoService
         try
         {
             this._logger.GettingUserInfo(userName);
-            GetUsersResponse result = await this.GetUsersAsync(userName).WaitAsync(cancellationToken);
+            IReadOnlyList<HelixUser> users = await this._helixClient.GetUsersAsync(
+                logins: [userName.Value],
+                cancellationToken: cancellationToken
+            );
 
-            return result.Users is [] ? null : ConvertUser(result.Users[0]);
+            return users is [] ? null : ConvertUser(users[0]);
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
@@ -58,18 +55,13 @@ public sealed class UserInfoService : IUserInfoService
         }
     }
 
-    private Task<GetUsersResponse> GetUsersAsync(in Viewer userName)
-    {
-        return this._api.Helix.Users.GetUsersAsync(logins: [userName.Value]);
-    }
-
-    private static TwitchUser ConvertUser(User user)
+    private static TwitchUser ConvertUser(HelixUser user)
     {
         return new(
             Convert.ToInt32(value: user.Id, provider: CultureInfo.InvariantCulture),
             Viewer.FromString(user.Login),
             !string.IsNullOrWhiteSpace(user.BroadcasterType),
-            user.CreatedAt.AsDateTimeOffset()
+            user.CreatedAt
         );
     }
 }

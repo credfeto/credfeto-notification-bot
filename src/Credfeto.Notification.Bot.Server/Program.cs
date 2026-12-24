@@ -1,8 +1,10 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
+using Credfeto.Docker.HealthCheck.Http.Client;
 using Credfeto.Notification.Bot.Server.Helpers;
-using Microsoft.Extensions.Hosting;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.Extensions.Logging;
 
 namespace Credfeto.Notification.Bot.Server;
 
@@ -10,8 +12,16 @@ internal static class Program
 {
     private const int MIN_THREADS = 32;
 
+    // Must be shorter than the Dockerfile HEALTHCHECK --timeout, otherwise Docker kills the probe before the client can report failure.
+    private static readonly TimeSpan HealthCheckTimeout = TimeSpan.FromSeconds(1.5);
+
     public static async Task<int> Main(string[] args)
     {
+        if (HealthCheckClient.IsHealthCheck(args: args, out string? checkUrl))
+        {
+            return await RunHealthCheckAsync(checkUrl);
+        }
+
         StartupBanner.Show();
 
         if (SelfTest.IsRequested(args))
@@ -22,13 +32,32 @@ internal static class Program
             );
         }
 
+        return await RunServerAsync(args);
+    }
+
+    private static async Task<int> RunHealthCheckAsync(string checkUrl)
+    {
+        using ILoggerFactory loggerFactory = LoggerFactory.Create(static builder => builder.AddConsole());
+
+        return await HealthCheckClient.ExecuteAsync(
+            targetUrl: checkUrl,
+            timeout: HealthCheckTimeout,
+            logger: loggerFactory.CreateLogger(nameof(HealthCheckClient)),
+            cancellationToken: CancellationToken.None
+        );
+    }
+
+    private static async Task<int> RunServerAsync(string[] args)
+    {
         ServerStartup.SetThreads(MIN_THREADS);
 
         try
         {
-            using (IHost app = ServerStartup.CreateApp(args))
+            await using (WebApplication app = ServerStartup.CreateApp(args))
             {
-                await RunAsync(app);
+                Console.WriteLine("App Created");
+
+                await app.RunAsync();
 
                 return 0;
             }
@@ -41,12 +70,5 @@ internal static class Program
 
             return 1;
         }
-    }
-
-    private static Task RunAsync(IHost application)
-    {
-        Console.WriteLine("App Created");
-
-        return application.RunAsync(CancellationToken.None);
     }
 }
