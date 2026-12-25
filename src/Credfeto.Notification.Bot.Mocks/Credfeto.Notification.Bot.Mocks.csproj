@@ -46,10 +46,12 @@
     <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-xhfc-gr8f-ffwc" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="../Credfeto.Notification.Bot.Twitch/Credfeto.Notification.Bot.Twitch.csproj" />
+    <PackageReference Include="FunFair.Test.Common" Version="6.4.7.2960" IncludeAssets="compile;runtime" />
+    <!-- Microsoft.Testing.Extensions.CodeCoverage 18.12.0 needs Microsoft.Testing.Platform >= 2.5.0, which the feed no longer serves (NU1603) -->
+    <PackageReference Include="Microsoft.Testing.Platform" Version="2.5.3" IncludeAssets="compile;runtime" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="FunFair.Test.Common" Version="6.4.7.2960" IncludeAssets="compile;runtime" />
+    <ProjectReference Include="../Credfeto.Notification.Bot.Twitch/Credfeto.Notification.Bot.Twitch.csproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="AsyncFixer" Version="2.1.0" PrivateAssets="All" ExcludeAssets="runtime" />
