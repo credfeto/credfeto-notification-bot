@@ -18,13 +18,13 @@ being added.
 
 | Project | Line Coverage | Covered | Coverable |
 | --- | --- | --- | --- |
-| Credfeto.Notification.Bot.Server | 83.2% | 104 | 125 |
+| Credfeto.Notification.Bot.Server | 76.4% | 139 | 182 |
 | Credfeto.Notification.Bot.Shared | 100.0% | 7 | 7 |
-| Credfeto.Notification.Bot.Twitch | 82.0% | 740 | 902 |
-| Credfeto.Notification.Bot.Twitch.DataTypes | 100.0% | 16 | 16 |
+| Credfeto.Notification.Bot.Twitch | 86.0% | 851 | 990 |
+| Credfeto.Notification.Bot.Twitch.DataTypes | 100.0% | 22 | 22 |
 | Credfeto.Notification.Bot.Twitch.Models | 100.0% | 68 | 68 |
-| **Overall (.NET)** | **83.6%** | **935** | **1118** |
+| **Overall (.NET)** | **85.7%** | **1087** | **1269** |
 
 ---
 
-Captured at commit `84f4ac9b7fae0f8370aa8983c6ab78ca420d793d` on 2026-11-26.
+Captured at commit `22a308c131633b430e20278597f4c87f3fccb651` on 2026-12-25.
