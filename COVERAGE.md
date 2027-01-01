@@ -11,7 +11,7 @@ project. `dotnet reportgenerator` was unavailable in the environment this
 baseline was measured in, so the cobertura XML totals were read directly rather
 than via a generated report; `coverage-ratchet.instructions.md` (referenced by
 the orchestrator's AI Coverage phase) does not exist in this repo's `ai/`
-tree — this baseline and method were established ad hoc pending that file
+tree - this baseline and method were established ad hoc pending that file
 being added.
 
 ## .NET
