@@ -23,6 +23,7 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Dependencies - Updated Meziantou.Analyzer to 3.0.362
 - Target linux-x64 only so restore no longer downloads other platforms' runtime packs
 - Replaced StronglyTypedId generated Streamer and Viewer types with hand-written record structs
+- Dependencies - Updated FunFair.Test to 6.4.8.3147
 ### Deprecated
 ### Removed
 - Unused TwitchLib.PubSub registration and System.Interactive.Async dependency
