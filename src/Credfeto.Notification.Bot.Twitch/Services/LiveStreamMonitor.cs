@@ -32,8 +32,6 @@ public sealed class LiveStreamMonitor : ILiveStreamMonitor
 
     public void SetChannelsByName(List<string> channelsToMonitor)
     {
-        ArgumentNullException.ThrowIfNull(channelsToMonitor);
-
         if (channelsToMonitor is [])
         {
             throw new ArgumentException(message: "The provided list is empty.", nameof(channelsToMonitor));
