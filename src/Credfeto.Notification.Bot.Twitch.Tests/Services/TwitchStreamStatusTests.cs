@@ -35,6 +35,16 @@ public sealed class TwitchStreamStatusTests : LoggingTestBase
         );
     }
 
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            this._twitchStreamStatus.Dispose();
+        }
+
+        base.Dispose(disposing);
+    }
+
     [Fact]
     public void CanBeConstructedAndDisposed()
     {
